@@ -1,0 +1,58 @@
+@baseUrl = http://localhost:4004/odata/v4/library
+
+###
+GET {{baseUrl}}/Books
+
+
+###
+# @name createNewBook
+POST {{baseUrl}}/Books
+Content-Type: application/json
+
+{
+    "name" : "Sapiens"
+}
+
+
+###
+@bookID = {{createNewBook.response.body.$.ID}}
+
+
+###
+GET {{baseUrl}}/Books({{bookID}})
+
+
+###
+@Etag1 = {{createNewBook.response.headers.Etag}}
+
+
+###
+GET {{baseUrl}}/Books({{bookID}})
+
+###
+# @name NewBook
+PUT {{baseUrl}}/Books({{bookID}})
+If-Match: {{Etag1}}
+Content-Type: application/json
+
+{
+    "name" : "Ramayana"
+}
+
+###
+@Etag2 = {{NewBook.response.headers.Etag}}
+
+
+###
+PUT {{baseUrl}}/Books({{bookID}})
+If-Match: {{Etag2}}
+Content-Type: application/json
+
+{
+    "name" : "Ved Vyas"
+}
+
+
+
+
+
